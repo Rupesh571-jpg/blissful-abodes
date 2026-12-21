@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blissful Abodes | Hotel Booking</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f7f5f0;
+  color: #26352e;
+}
+
+header {
+  background: #173c32;
+  color: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.hero {
+  min-height: 400px;
+  padding: 100px 7%;
+  text-align: center;
+  color: white;
+  background: linear-gradient(90deg, #173c32dd, #173c3270),
+  url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400")
+  center/cover;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.search {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 850px;
+  margin: -40px auto 40px;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 5px 20px #0002;
+}
+
+.search input {
+  flex: 1;
+  min-width: 130px;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+button {
+  background: #c59b55;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+section {
+  padding: 35px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0001;
+}
+
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 18px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.price {
+  color: #98702f;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.about {
+  text-align: center;
+  background: #e8eee8;
+  line-height: 1.8;
+}
+
+footer {
+  background: #173c32;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 30px;
+  }
+  nav a {
+    margin-left: 8px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Blissful Abodes</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Find Your Perfect Stay</h1>
+  <p>Comfort, Luxury and Happiness in Every Stay.</p>
+  <button onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'})">
+    Explore Rooms
+  </button>
+</div>
+
+<div class="search">
+  <input type="text" id="location" placeholder="Enter Location">
+  <input type="date" id="checkin">
+  <input type="date" id="checkout">
+  <button onclick="searchRooms()">Search</button>
+</div>
+
+<section id="rooms">
+  <div class="section-title">
+    <h2>Our Featured Rooms</h2>
+    <p>Choose your comfortable stay</p>
+  </div>
+
+  <div class="rooms">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600" alt="Deluxe Room">
+      <div class="card-content">
+        <h3>Deluxe Room</h3>
+        <p>Comfortable room with modern facilities.</p>
+        <p class="price">₹2,500 / night</p>
+        <button onclick="bookRoom('Deluxe Room',2500)">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600" alt="Luxury Room">
+      <div class="card-content">
+        <h3>Luxury Room</h3>
+        <p>Enjoy a relaxing and premium experience.</p>
+        <p class="price">₹4,000 / night</p>
+        <button onclick="bookRoom('Luxury Room',4000)">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600" alt="Family Room">
+      <div class="card-content">
+        <h3>Family Room</h3>
+        <p>Spacious room for a happy family stay.</p>
+        <p class="price">₹3,500 / night</p>
+        <button onclick="bookRoom('Family Room',3500)">Book Now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About Blissful Abodes</h2>
+  <p>
+    Welcome to Blissful Abodes Hotel Booking System.
+    Discover comfortable rooms, beautiful spaces
+    and memorable stays at affordable prices.
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 Blissful Abodes. All Rights Reserved.</p>
+  <p>Hotel Booking System Project</p>
+</footer>
+
+<script>
+function searchRooms() {
+  const location = document.getElementById("location").value;
+  const checkin = document.getElementById("checkin").value;
+  const checkout = document.getElementById("checkout").value;
+
+  if (!location || !checkin || !checkout) {
+    alert("Please enter location and both dates.");
+    return;
+  }
+
+  if (new Date(checkout) <= new Date(checkin)) {
+    alert("Check-out date must be after check-in date.");
+    return;
+  }
+
+  document.getElementById("rooms").scrollIntoView({
+    behavior: "smooth"
+  });
+  alert("Available demo rooms are displayed below!");
+}
+
+function bookRoom(name, price) {
+  alert(
+    "Room: " + name +
+    "\nPrice: ₹" + price +
+    "\n\nThank you for choosing Blissful Abodes!"
+  );
+}
+</script>
+
+</body>
+</html>
